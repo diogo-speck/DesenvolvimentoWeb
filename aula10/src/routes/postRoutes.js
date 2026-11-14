@@ -1,25 +1,28 @@
 
 import express from "express";
+import multer from "multer";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import {
     listarPosts,
-    buscarPostPorId,
-    buscarPostsPorAno,
-    buscarPostsPorIntervalo,
-    buscarPostsPorGenero,
-    postarNovoPost
+    postarNovoPost,
+    uploadImagem
 } from "../controllers/postControllers.js";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const pastaUploads = path.resolve(__dirname, "../../uploads");
+
+const upload = multer({
+    dest: pastaUploads
+});
+
 const routes = (app) => {
-    app.use(express.json());
-
-    app.get("/itens", listarPosts);
-    app.get("/itens/ano/:ano", buscarPostsPorAno);
-    app.get("/itens/intervalo/:inicio/:fim", buscarPostsPorIntervalo);
-    app.get("/itens/genero/:genero", buscarPostsPorGenero);
-    app.get("/itens/:id", buscarPostPorId);
-
-    app.post("/itens", postarNovoPost);
+    app.get("/posts", listarPosts);
+    app.post("/posts", postarNovoPost);
+    app.post("/upload", upload.single("imagem"), uploadImagem);
 };
 
 export default routes;
