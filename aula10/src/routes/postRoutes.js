@@ -1,16 +1,25 @@
-import express from "express"; import multer from "multer";
 
-import { listarPosts, postarNovoPost, uploadImagem } from "../controllers/postControllers.js";
+import express from "express";
 
-const upload = multer({ dest: "./uploads" });
+import {
+    listarPosts,
+    buscarPostPorId,
+    buscarPostsPorAno,
+    buscarPostsPorIntervalo,
+    buscarPostsPorGenero,
+    postarNovoPost
+} from "../controllers/postControllers.js";
 
-const routes = (app) => { app.use(express.json());
+const routes = (app) => {
+    app.use(express.json());
 
-app.get("/posts", listarPosts);
-app.post("/posts", postarNovoPost);
-app.post("/upload", upload.single("imagem"), uploadImagem);
+    app.get("/itens", listarPosts);
+    app.get("/itens/ano/:ano", buscarPostsPorAno);
+    app.get("/itens/intervalo/:inicio/:fim", buscarPostsPorIntervalo);
+    app.get("/itens/genero/:genero", buscarPostsPorGenero);
+    app.get("/itens/:id", buscarPostPorId);
 
-
+    app.post("/itens", postarNovoPost);
 };
 
 export default routes;
