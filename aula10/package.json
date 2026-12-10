@@ -1,0 +1,16 @@
+{
+  "name": "aula10",
+  "version": "1.0.0",
+  "description": "API da aula 10: posts e itens com Express e MongoDB",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.7",
+    "express": "^5.2.1",
+    "mongodb": "^6.10.0",
+    "multer": "^2.5.0"
+  }
+}
