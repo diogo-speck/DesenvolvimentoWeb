@@ -1,4 +1,5 @@
-*.env
+﻿*.env
 versao2.js
 *.png
-*.jpgnode_modules/
+*.jpg
+node_modules/
